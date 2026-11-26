@@ -1,0 +1,27 @@
+---
+/*
+  Contenedor reutilizable.
+  Da a su contenido un ancho medio, esquinas redondeadas, borde fino y sombra suave.
+  Úsalo para agrupar bloques de contenido con el estilo de Bella Pausa.
+
+  Uso:
+    <Contenedor>
+      ...contenido...
+    </Contenedor>
+*/
+
+interface Props {
+  class?: string;
+}
+
+const { class: clase = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "mx-auto w-full max-w-3xl rounded-2xl border border-gris-200 bg-hueso-claro p-6 shadow-suave transition duration-200 sm:p-8",
+    clase,
+  ]}
+>
+  <slot />
+</div>

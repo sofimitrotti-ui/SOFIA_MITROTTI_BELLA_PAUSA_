@@ -1,0 +1,105 @@
+/*
+  Hoja de estilos global.
+  Aquí viven las decisiones de diseño: tipografías, colores y sombras.
+  Los componentes usan las clases definidas aquí.
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/PlayfairDisplay-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato-BoldItalic.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño: paleta Bella Pausa
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-hueso: #fff8f5;
+  --color-hueso-claro: #f7e7e2;
+  --color-tinta: #34252b;
+  --color-gris-200: #e5cfcf;
+  --color-gris-600: #765f67;
+  --color-acento: #a83f62;
+  --color-blanco: #ffffff;
+
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-suave: 0 4px 16px 0 rgba(52, 37, 43, 0.12);
+  --shadow-suave-lg: 0 8px 24px 0 rgba(52, 37, 43, 0.16);
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-hueso font-sans text-tinta antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Playfair Display", ui-serif, Georgia, serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-acento text-blanco;
+  }
+
+  /* Foco visible para navegación con teclado */
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Animaciones de revelado */
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}

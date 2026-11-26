@@ -1,0 +1,40 @@
+---
+/*
+  Portada: la primera sección que se ve. Contiene el único <h1> de la página.
+*/
+import { Image } from "astro:assets";
+import Boton from "../ui/Boton.astro";
+import portada from "../../assets/portada-bella-pausa.jpg";
+---
+
+<section id="inicio" class="border-b border-gris-200">
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-20">
+    <div class="grid gap-8 md:grid-cols-2 md:items-center">
+      <div class="order-2 md:order-1" data-revelar>
+        <p class="font-sans text-sm font-bold tracking-wide text-gris-600 uppercase">Bella Pausa</p>
+
+        <h1 class="mt-3 text-4xl font-bold leading-tight md:text-6xl">Tu estilo, tu momento.</h1>
+
+        <p class="mt-4 text-lg text-gris-600">
+          Maquillaje y manicure para acompañarte en tus días especiales y en esos momentos que
+          quieres dedicarte a ti.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Boton href="/servicios">Conoce nuestros servicios</Boton>
+          <Boton href="/contacto" variante="secundario">
+            Reservar cita
+          </Boton>
+        </div>
+      </div>
+
+      <div class="order-1 md:order-2" data-revelar>
+        <Image
+          src={portada}
+          alt="Fotografía luminosa con productos de maquillaje y manos con manicure cuidada."
+          class="w-full rounded-2xl object-cover shadow-suave"
+        />
+      </div>
+    </div>
+  </div>
+</section>

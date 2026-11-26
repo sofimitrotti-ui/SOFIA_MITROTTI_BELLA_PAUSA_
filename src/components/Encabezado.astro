@@ -1,0 +1,65 @@
+---
+/*
+  Encabezado fijo del sitio: logo, menú de navegación y botón de reserva.
+  En computadora el menú se ve en barra horizontal; en móvil se despliega.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import logo from "../assets/bella-pausa-logo.png";
+import { sitio } from "../datos/sitio";
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-gris-200 bg-hueso/95 backdrop-blur">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center" aria-label={sitio.nombre}>
+      <Image src={logo} alt={sitio.nombre} class="h-8 w-auto" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-6 font-sans text-sm font-bold">
+        {sitio.menu.map((enlace) => (
+          <li>
+            <a href={enlace.href} class="text-tinta transition hover:text-acento">
+              {enlace.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block">
+        <Boton href="/contacto">Reservar cita</Boton>
+      </div>
+
+      <details class="md:hidden">
+        <summary
+          class="cursor-pointer list-none rounded-lg border border-gris-200 bg-hueso-claro px-3 py-2 font-sans text-sm font-bold text-tinta"
+          aria-label="Abrir menú"
+        >
+          Menú
+        </summary>
+        <nav
+          aria-label="Principal móvil"
+          class="absolute left-0 right-0 top-full border-b border-gris-200 bg-hueso shadow-suave"
+        >
+          <ul class="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-4 sm:px-6">
+            {sitio.menu.map((enlace) => (
+              <li>
+                <a
+                  href={enlace.href}
+                  class="block rounded-lg px-3 py-2 font-sans text-sm font-bold text-tinta transition hover:bg-hueso-claro hover:text-acento"
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            ))}
+            <li class="pt-2">
+              <Boton href="/contacto">Reservar cita</Boton>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,131 @@
+---
+/*
+  Página de inicio (ruta "/").
+*/
+import Layout from "../layouts/Layout.astro";
+import Portada from "../components/inicio/Portada.astro";
+import Boton from "../components/ui/Boton.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Seccion from "../components/ui/Seccion.astro";
+
+// Importación exacta usando los nombres reales de tu carpeta pack/imagenes/
+import imgMaquillajeSocial from "../../pack/imagenes/maquillaje 1.webp";
+import imgManicureClasica from "../../pack/imagenes/manicura 1.jpg";
+import imgNailArt from "../../pack/imagenes/manicura 2.webp";
+
+import imgLookNatural from "../../pack/imagenes/maquillaje 2.webp";
+import imgLookGlam from "../../pack/imagenes/maquillaje 3.jpg";
+import imgUnasFrancesas from "../../pack/imagenes/manicura 1.jpg";
+import imgUnasNailArt from "../../pack/imagenes/manicura 3.webp";
+
+const servicios = [
+  {
+    titulo: "Maquillaje social",
+    descripcion: "Un look pensado para celebraciones, cenas y eventos.",
+    imagen: imgMaquillajeSocial,
+    alt: "Maquillaje social para eventos",
+  },
+  {
+    titulo: "Manicure",
+    descripcion: "Cuidado de uñas y esmaltado con tonos clásicos o actuales.",
+    imagen: imgManicureClasica,
+    alt: "Manicure con esmaltado clásico",
+  },
+  {
+    titulo: "Nail art",
+    descripcion: "Diseños personalizados para expresar tu estilo.",
+    imagen: imgNailArt,
+    alt: "Diseño personalizado de nail art",
+  },
+];
+
+const looks = [
+  { titulo: "Look natural", imagen: imgLookNatural, enlace: "/maquillaje" },
+  { titulo: "Look glam", imagen: imgLookGlam, enlace: "/maquillaje" },
+  { titulo: "Uñas francesas", imagen: imgUnasFrancesas, enlace: "/manicure" },
+  { titulo: "Uñas nail art", imagen: imgUnasNailArt, enlace: "/manicure" },
+];
+---
+
+<Layout
+  title="Bella Pausa | Maquillaje y manicure"
+  description="Bella Pausa ofrece maquillaje social y manicure con estilos actuales, atención cercana e ideas para que expreses tu personalidad."
+>
+  <Portada />
+
+  <!-- Servicios destacados -->
+  <Seccion class="border-b border-gris-200">
+    <Contenedor class="py-16 md:py-20">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold tracking-tight text-gray-900">Servicios destacados</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {servicios.map((servicio) => (
+          <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <div class="aspect-4/3 overflow-hidden">
+              <img
+                src={servicio.imagen.src}
+                alt={servicio.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">{servicio.titulo}</h3>
+              <p class="text-gray-600 leading-relaxed">{servicio.descripcion}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <Boton href="/servicios">Ver todos los servicios</Boton>
+      </div>
+    </Contenedor>
+  </Seccion>
+
+  <!-- Inspiración -->
+  <Seccion class="border-b border-gris-200 bg-gray-50/50">
+    <Contenedor class="py-16 md:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl font-bold tracking-tight text-gray-900">Encuentra tu próximo look</h2>
+        <p class="text-gray-600 mt-2">
+          Guarda ideas de colores, acabados y estilos para tu próxima cita.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {looks.map((look) => (
+          <a href={look.enlace} class="relative block aspect-3/4 rounded-2xl overflow-hidden group">
+            <img
+              src={look.imagen.src}
+              alt={look.titulo}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-6 text-white">
+              <span class="font-semibold text-lg">{look.titulo}</span>
+              <span class="text-sm opacity-90 mt-1">Ver galería →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </Contenedor>
+  </Seccion>
+
+  <!-- Llamado a reservar -->
+  <Seccion>
+    <Contenedor class="py-16 md:py-20">
+      <div class="bg-pink-50/60 rounded-3xl p-8 md:p-16 text-center max-w-4xl mx-auto border border-pink-100">
+        <h2 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">
+          ¿Lista para tu próxima cita?
+        </h2>
+        <p class="text-gray-600 max-w-xl mx-auto mb-8 leading-relaxed">
+          Cuéntanos qué tienes en mente y te ayudaremos a elegir el servicio ideal.
+        </p>
+        <Boton href="/contacto">Consultar disponibilidad</Boton>
+      </div>
+    </Contenedor>
+  </Seccion>
+</Layout>

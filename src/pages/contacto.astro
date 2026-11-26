@@ -1,0 +1,158 @@
+---
+/*
+  Página de Contacto (ruta "/contacto").
+*/
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/ui/Boton.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Seccion from "../components/ui/Seccion.astro";
+
+// Importación de imagen para la sección de contacto desde tu carpeta pack/imagenes/
+import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
+---
+
+<Layout
+  title="Contacto | Bella Pausa"
+  description="Escríbenos con el servicio que te interesa y agenda tu próxima cita en Bella Pausa."
+>
+  <!-- Portada / Cabecera de Contacto -->
+  <Seccion class="bg-pink-50/40 border-b border-gris-200">
+    <Contenedor class="py-16 md:py-24 text-center max-w-3xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
+        “Hablemos de tu próxima cita”
+      </h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        “Escríbenos con el servicio que te interesa y, si tienes una referencia, compártela para
+        conocer el estilo que buscas”.
+      </p>
+    </Contenedor>
+  </Seccion>
+
+  <!-- Sección Principal de Contacto y Datos -->
+  <Seccion class="border-b border-gris-200">
+    <Contenedor class="py-16 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <!-- Información de contacto y horarios -->
+        <div class="space-y-8">
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Datos de contacto</h2>
+
+            <ul class="space-y-4 text-gray-600">
+              <li class="flex items-center gap-3">
+                <span class="font-semibold text-gray-900">WhatsApp:</span>
+                <a
+                  href="https://wa.me/593978653774"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-pink-600 hover:underline"
+                >
+                  +593 97 865 3774
+                </a>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="font-semibold text-gray-900">Correo:</span>
+                <a href="mailto:sofi.mitrotti@gmail.com" class="text-pink-600 hover:underline">
+                  sofi.mitrotti@gmail.com
+                </a>
+              </li>
+            </ul>
+
+            <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Horarios de atención</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Lunes a Sábado previa cita acordada. Escríbenos para confirmar disponibilidad de
+              horarios.
+            </p>
+
+            <h3 class="text-xl font-bold text-gray-900 mt-8 mb-4">Redes sociales</h3>
+            <div class="flex flex-wrap gap-4 text-sm font-medium">
+              <a
+                href="https://instagram.com/soff._cb"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 bg-gray-50 rounded-lg hover:bg-pink-50 hover:text-pink-600 transition-colors"
+              >
+                Instagram: @soff._cb
+              </a>
+              <a
+                href="https://tiktok.com/@sofi.mitrotti"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 bg-gray-50 rounded-lg hover:bg-pink-50 hover:text-pink-600 transition-colors"
+              >
+                TikTok: @sofi.mitrotti
+              </a>
+              <a
+                href="https://pinterest.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 bg-gray-50 rounded-lg hover:bg-pink-50 hover:text-pink-600 transition-colors"
+              >
+                Pinterest: @mitrottimaiz
+              </a>
+            </div>
+          </div>
+
+          <!-- Imagen del espacio de trabajo -->
+          <div class="aspect-16/9 rounded-2xl overflow-hidden shadow-sm">
+            <img
+              src={imgContacto.src}
+              alt="Espacio de trabajo limpio y organizado en Bella Pausa"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Formulario o Enlace a WhatsApp -->
+        <div class="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Envíanos un mensaje</h2>
+
+          <form
+            class="space-y-6"
+            onsubmit="event.preventDefault(); alert('¡Gracias por tu mensaje! Pronto nos pondremos en contacto.');"
+          >
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Tu nombre</label>
+              <input
+                type="text"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                placeholder="Ej. Sofía"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Servicio de interés
+              </label>
+              <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <option>Maquillaje social</option>
+                <option>Manicure clásica</option>
+                <option>Nail art / Diseño</option>
+                <option>Otro servicio</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Cuéntanos tu idea o referencia
+              </label>
+              <textarea
+                rows="4"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
+                placeholder="Describe lo que tienes en mente..."
+              ></textarea>
+            </div>
+
+            <div>
+              <Boton href="https://wa.me/593978653774" class="w-full justify-center">
+                Enviar consulta
+              </Boton>
+            </div>
+          </form>
+        </div>
+      </div>
+    </Contenedor>
+  </Seccion>
+</Layout>

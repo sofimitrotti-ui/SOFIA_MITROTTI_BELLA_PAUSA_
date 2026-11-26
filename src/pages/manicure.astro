@@ -1,0 +1,132 @@
+---
+/*
+  Página de manicure (ruta "/manicure").
+*/
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/ui/Boton.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Seccion from "../components/ui/Seccion.astro";
+
+// Importación de tus imágenes reales de manicure desde la carpeta pack/imagenes/
+import imgManicureClasica from "../../pack/imagenes/manicura 1.jpg";
+import imgEsmaltesTonos from "../../pack/imagenes/manicura 2.webp";
+import imgUnasDiseno from "../../pack/imagenes/manicura 3.webp";
+
+const seccionesManicure = [
+  {
+    id: "clasica",
+    titulo: "Manicure clásica",
+    descripcion:
+      "Cuidado completo de uñas, limado, tratamiento de cutículas y acabado impecable con tu estilo preferido.",
+    imagen: imgManicureClasica,
+    alt: "manicure-clasica.jpg",
+  },
+  {
+    id: "semipermanente",
+    titulo: "Esmaltado semipermanente",
+    descripcion:
+      "Elige entre una amplia gama de tonos modernos y clásicos con larga duración y brillo intacto por semanas.",
+    imagen: imgEsmaltesTonos,
+    alt: "esmaltes-tonos.jpg",
+  },
+  {
+    id: "diseno",
+    titulo: "Diseños de uñas",
+    descripcion:
+      "Nail art y detalles personalizados creados especialmente para expresar tu estilo único.",
+    imagen: imgUnasDiseno,
+    alt: "uñas-diseño-personalizado.jpg",
+  },
+];
+---
+
+<Layout
+  title="Manicure y diseños de uñas | Bella Pausa"
+  description="Descubre los servicios de manicure y diseños de uñas de Bella Pausa."
+>
+  <!-- Portada / Cabecera de Manicure -->
+  <Seccion class="bg-pink-50/40 border-b border-gris-200">
+    <Contenedor class="py-16 md:py-24 text-center max-w-3xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
+        “Detalles que hacen la diferencia”
+      </h1>
+      <p class="text-lg text-gray-600 leading-relaxed mb-8">
+        “Elige entre tonos clásicos, acabados modernos y diseños personalizados para tus uñas”.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Boton href="/contacto">Reservar manicure</Boton>
+        <Boton href="#galeria" variante="secundario">
+          Elegir diseño
+        </Boton>
+      </div>
+    </Contenedor>
+  </Seccion>
+
+  <!-- Secciones de Manicure -->
+  <Seccion class="border-b border-gris-200">
+    <Contenedor class="py-16 md:py-20">
+      <div class="space-y-20">
+        {seccionesManicure.map((seccion, index) => (
+          <div
+            id={seccion.id}
+            class={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center ${index % 2 === 1 ? "md:grid-flow-dense" : ""}`}
+          >
+            <div
+              class={`aspect-4/3 rounded-2xl overflow-hidden shadow-sm ${index % 2 === 1 ? "md:col-start-2" : ""}`}
+            >
+              <img
+                src={seccion.imagen.src}
+                alt={seccion.alt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <div class={index % 2 === 1 ? "md:col-start-1" : ""}>
+              <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{seccion.titulo}</h2>
+              <p class="text-gray-600 text-lg leading-relaxed mb-6">{seccion.descripcion}</p>
+              <Boton href="/contacto">Reservar manicure</Boton>
+            </div>
+          </div>
+        ))}
+
+        <!-- Sección añadida: Cuidados posteriores -->
+        <div id="cuidados" class="bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Cuidados posteriores</h2>
+          <p class="text-gray-600 text-lg leading-relaxed mb-6">
+            Te damos las mejores recomendaciones para mantener tus manos cuidadas, hidratadas y tu
+            esmaltado protegido por mucho más tiempo después de tu visita.
+          </p>
+          <Boton href="/contacto">Reservar manicure</Boton>
+        </div>
+      </div>
+    </Contenedor>
+  </Seccion>
+
+  <!-- Sección Galería / Elegir diseño -->
+  <Seccion id="galeria" class="bg-gray-50/50">
+    <Contenedor class="py-16 md:py-20 text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">Galería de diseños</h2>
+      <p class="text-gray-600 max-w-xl mx-auto mb-10">
+        Guarda ideas de colores, acabados y estilos para tu próxima cita de manicure.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {seccionesManicure.map((item) => (
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm group relative">
+            <img
+              src={item.imagen.src}
+              alt={item.alt}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 flex flex-wrap justify-center gap-4">
+        <Boton href="/contacto">Reservar manicure</Boton>
+      </div>
+    </Contenedor>
+  </Seccion>
+</Layout>
