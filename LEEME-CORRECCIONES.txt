@@ -1,0 +1,11 @@
+BELLA PAUSA - Proyecto corregido
+
+1. Abre esta carpeta en Visual Studio Code.
+2. Usa una version LTS actual de Node.js (22.19 o superior).
+3. En la terminal ejecuta npm ci (requiere internet).
+4. Ejecuta npm run dev y abre la URL indicada.
+5. Para revisar y publicar: npm run check y npm run build.
+
+Cambios: importacion de sitio y definicion de urlPagina e imagenOG; URL de Astro corregida; formulario envia los campos a WhatsApp; colores de Tailwind restaurados; botones con texto blanco; enlaces sociales coherentes; manifiesto con nombre Bella Pausa; contenido visible si falla la animacion.
+
+Verifica el dominio bella.pages.dev y las cuentas sociales antes de publicar. No se pudo ejecutar la compilacion completa en el entorno de revision por falta de dependencias compatibles disponibles. Las dependencias, caches y metadatos Git no se incluyen en este ZIP limpio. Se conserva el codigo y los recursos originales.

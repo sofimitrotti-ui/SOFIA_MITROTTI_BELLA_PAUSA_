@@ -7,13 +7,16 @@
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
+import { sitio } from "../datos/sitio";
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = "Sitio creado con Astro, Tailwind CSS y Motion." } = Astro.props;
+const { title, description = sitio.descripcion } = Astro.props;
+const urlPagina = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const imagenOG = new URL("/portada-bella-pausa.jpg", Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
@@ -29,6 +32,14 @@ const { title, description = "Sitio creado con Astro, Tailwind CSS y Motion." } 
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-title" content={sitio.nombre} />
 <link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={sitio.nombre} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={urlPagina} />
+<meta property="og:image" content={imagenOG} />
+<meta name="twitter:card" content="summary_large_image" />
+
 
     <link
       rel="preload"
@@ -39,12 +50,6 @@ const { title, description = "Sitio creado con Astro, Tailwind CSS y Motion." } 
     />
     <title>{title}</title>
 
-    <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
-    <script is:inline>
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("animar");
-      }
-    </script>
   </head>
 
   <body class="flex min-h-dvh flex-col">

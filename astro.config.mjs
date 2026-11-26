@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https:/BELLA.pages.dev",
+  site: "https://bella.pages.dev",
 
   vite: {
     plugins: [tailwindcss()],

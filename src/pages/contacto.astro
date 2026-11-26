@@ -82,7 +82,7 @@ import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
                 TikTok: @sofi.mitrotti
               </a>
               <a
-                href="https://pinterest.com"
+                href="https://www.pinterest.com/mitrottimaiz/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-4 py-2 bg-gray-50 rounded-lg hover:bg-pink-50 hover:text-pink-600 transition-colors"
@@ -109,12 +109,12 @@ import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
 
           <form
             class="space-y-6"
-            onsubmit="event.preventDefault(); alert('¡Gracias por tu mensaje! Pronto nos pondremos en contacto.');"
+            id="form-consulta"
           >
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">Tu nombre</label>
+              <label for="nombre" class="block text-sm font-medium text-gray-700 mb-2">Tu nombre</label>
               <input
-                type="text"
+                type="text" id="nombre" name="nombre" autocomplete="name"
                 required
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
                 placeholder="Ej. Sofía"
@@ -122,10 +122,10 @@ import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
+              <label for="servicio" class="block text-sm font-medium text-gray-700 mb-2">
                 Servicio de interés
               </label>
-              <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500">
+              <select id="servicio" name="servicio" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500">
                 <option>Maquillaje social</option>
                 <option>Manicure clásica</option>
                 <option>Nail art / Diseño</option>
@@ -134,11 +134,11 @@ import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
+              <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-2">
                 Cuéntanos tu idea o referencia
               </label>
               <textarea
-                rows="4"
+                id="mensaje" name="mensaje" rows="4"
                 required
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500"
                 placeholder="Describe lo que tienes en mente..."
@@ -146,7 +146,7 @@ import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
             </div>
 
             <div>
-              <Boton href="https://wa.me/593978653774" class="w-full justify-center">
+              <Boton type="submit" class="w-full justify-center">
                 Enviar consulta
               </Boton>
             </div>
@@ -156,3 +156,13 @@ import imgContacto from "../../pack/imagenes/maquillaje 2.webp";
     </Contenedor>
   </Seccion>
 </Layout>
+
+<script>
+  const formulario = document.querySelector<HTMLFormElement>("#form-consulta");
+  formulario?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const datos = new FormData(formulario);
+    const texto = `Hola, Bella Pausa. Soy ${datos.get("nombre")}. Me interesa ${datos.get("servicio")}. ${datos.get("mensaje")}`;
+    window.location.href = `https://wa.me/593978653774?text=${encodeURIComponent(texto)}`;
+  });
+</script>

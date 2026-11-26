@@ -37,8 +37,8 @@
 @font-face {
   font-family: "Lato";
   src: url("/fonts/Lato-BoldItalic.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -47,7 +47,7 @@
    --------------------------------------------------------------- */
 
 @theme {
-  --color-*: initial;
+  /* Se conservan los colores utilitarios de Tailwind usados en las páginas. */
 
   --color-hueso: #fff8f5;
   --color-hueso-claro: #f7e7e2;
@@ -97,9 +97,4 @@
     }
   }
 
-  /* Animaciones de revelado */
-  html.animar [data-revelar],
-  html.animar [data-revelar-cascada] > * {
-    opacity: 0;
-  }
 }

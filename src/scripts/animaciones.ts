@@ -15,7 +15,7 @@ const DESPLAZAMIENTO = 24; // píxeles que sube el elemento al aparecer
 
 export function iniciarAnimaciones(): void {
   const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducirMovimiento) return;
+  if (reducirMovimiento || !("IntersectionObserver" in window)) return;
 
   document.querySelectorAll<HTMLElement>("[data-revelar]").forEach((elemento) => {
     inView(
