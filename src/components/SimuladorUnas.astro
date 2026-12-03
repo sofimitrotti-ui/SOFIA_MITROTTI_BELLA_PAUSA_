@@ -1,0 +1,308 @@
+---
+const colores = [
+  { nombre: "Nude", hex: "#C69A85" },
+  { nombre: "Rosa", hex: "#EBA4B9" },
+  { nombre: "Frambuesa", hex: "#A6375D" },
+  { nombre: "Vino", hex: "#682238" },
+  { nombre: "Lavanda", hex: "#B39BCF" },
+  { nombre: "Perla", hex: "#F3E6DD" },
+];
+---
+
+<section id="simulador-unas" class="simulador">
+  <div class="cabecera">
+    <span>BELLA PAUSA · MANICURE</span>
+    <h2>Encuentra tu tono ideal</h2>
+    <p>Descubre cómo lucirán tus uñas antes de reservar tu cita.</p>
+  </div>
+
+  <div class="simulador-grid">
+    <div class="vista-previa">
+      <svg viewBox="0 0 250 290" role="img" aria-label="Vista previa del color de manicure">
+        <defs>
+          <linearGradient id="bp-piel">
+            <stop offset="0%" stop-color="#C78C70" />
+            <stop offset="55%" stop-color="#EBC0A3" />
+            <stop offset="100%" stop-color="#D6A080" />
+          </linearGradient>
+
+          <linearGradient id="bp-brillo">
+            <stop offset="0%" stop-color="white" stop-opacity="0" />
+            <stop offset="35%" stop-color="white" stop-opacity=".5" />
+            <stop offset="100%" stop-color="white" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <g transform="translate(17,13) rotate(-12,110,150)">
+          <path
+            d="M85 290 L85 235 Q53 218 40 187
+               L15 143 Q6 127 17 121
+               Q29 114 40 130 L63 153
+               L54 64 Q51 41 65 39
+               Q80 37 82 56 L94 122
+               L91 25 Q91 5 105 5
+               Q119 5 120 25 L124 115
+               L132 34 Q134 15 148 17
+               Q163 18 160 36 L154 126
+               L174 71 Q179 54 193 60
+               Q205 65 199 84 L182 164
+               Q181 207 152 235 L152 290 Z"
+            fill="url(#bp-piel)"
+            stroke="#C68B75"
+          />
+
+          {[
+            [95, 9, 21, 34, 0],
+            [137, 21, 19, 32, 5],
+            [58, 43, 20, 31, -6],
+            [176, 64, 19, 29, 18],
+            [16, 123, 19, 29, -37],
+          ].map(([x, y, w, h, r]) => (
+            <g transform={`rotate(${r},${x + w / 2},${y + h / 2})`}>
+              <rect class="una" x={x} y={y} width={w} height={h} rx="9" fill="#A6375D" />
+              <rect x={x} y={y} width={w} height={h} rx="9" fill="url(#bp-brillo)" />
+            </g>
+          ))}
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel-colores">
+      <h3>Elige tu esmalte</h3>
+      <p>Selecciona el color que más te guste.</p>
+
+      <div class="paleta">
+        {colores.map((color) => (
+          <button
+            type="button"
+            class:list={["opcion-color", { activo: color.nombre === "Frambuesa" }]}
+            data-color={color.hex}
+            data-nombre={color.nombre}
+            aria-pressed={color.nombre === "Frambuesa"}
+          >
+            <span class="muestra" style={`background-color: ${color.hex}`}></span>
+
+            <span>{color.nombre}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="resultado">
+        <p>Tono seleccionado</p>
+        <h3 id="tono-seleccionado" aria-live="polite">
+          Frambuesa
+        </h3>
+      </div>
+
+      <a
+        id="reservar-tono"
+        class="reservar"
+        href="https://wa.me/593978653774?text=Hola%2C%20quisiera%20reservar%20una%20cita%20de%20manicure%20con%20el%20tono%20Frambuesa."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Reservar manicure
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function iniciarSimulador() {
+    const simulador = document.querySelector("#simulador-unas");
+
+    if (!simulador) return;
+
+    const botones = simulador.querySelectorAll<HTMLButtonElement>(".opcion-color");
+
+    const unas = simulador.querySelectorAll(".una");
+
+    const nombre = simulador.querySelector("#tono-seleccionado");
+
+    const reserva = simulador.querySelector<HTMLAnchorElement>("#reservar-tono");
+
+    botones.forEach((boton) => {
+      boton.onclick = () => {
+        const color = boton.dataset.color || "#A6375D";
+        const tono = boton.dataset.nombre || "Frambuesa";
+
+        unas.forEach((una) => {
+          una.setAttribute("fill", color);
+        });
+
+        botones.forEach((b) => {
+          b.classList.remove("activo");
+          b.setAttribute("aria-pressed", "false");
+        });
+
+        boton.classList.add("activo");
+        boton.setAttribute("aria-pressed", "true");
+
+        if (nombre) {
+          nombre.textContent = tono;
+        }
+
+        const mensaje = `Hola, Bella Pausa. Quisiera reservar una cita de manicure con el tono ${tono}.`;
+
+        if (reserva) {
+          reserva.href = "https://wa.me/593978653774?text=" + encodeURIComponent(mensaje);
+        }
+      };
+    });
+  }
+
+  iniciarSimulador();
+
+  document.addEventListener("astro:page-load", iniciarSimulador);
+</script>
+
+<style>
+  .simulador {
+    max-width: 1000px;
+    margin: 60px auto 30px;
+    padding: 40px;
+    background: #f6e5e0;
+    border: 1px solid #e8cfca;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px #5127370d;
+  }
+
+  .cabecera {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .cabecera span {
+    color: #a6375d;
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .cabecera h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(28px, 4vw, 40px);
+    color: #48232f;
+    margin: 12px 0;
+  }
+
+  .cabecera p {
+    color: #725661;
+  }
+
+  .simulador-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+  }
+
+  .vista-previa {
+    background: #eadad1;
+    border-radius: 18px;
+    padding: 15px;
+    overflow: hidden;
+  }
+
+  .vista-previa svg {
+    width: 100%;
+    max-height: 380px;
+    display: block;
+  }
+
+  .una {
+    transition: fill 0.35s ease;
+  }
+
+  .panel-colores {
+    text-align: center;
+    min-width: 0;
+  }
+
+  .panel-colores h3 {
+    color: #48232f;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+  }
+
+  .panel-colores p {
+    color: #725661;
+    margin-top: 8px;
+  }
+
+  .paleta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 8px;
+    margin: 25px 0;
+  }
+
+  .opcion-color {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #48232f;
+    font-size: 13px;
+    padding: 5px;
+  }
+
+  .muestra {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    transition: transform 0.2s ease;
+  }
+
+  .opcion-color:hover .muestra {
+    transform: scale(1.12);
+  }
+
+  .opcion-color.activo .muestra {
+    outline: 2px solid #a6375d;
+    outline-offset: 4px;
+  }
+
+  .resultado {
+    padding: 15px 0;
+    border-top: 1px solid #dfc5c4;
+  }
+
+  .resultado h3 {
+    color: #a6375d;
+    margin: 8px 0;
+  }
+
+  .reservar {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #a6375d;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .reservar:hover {
+    background: #812746;
+  }
+
+  @media (max-width: 768px) {
+    .simulador {
+      padding: 20px;
+      margin-top: 35px;
+    }
+
+    .simulador-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .vista-previa svg {
+      max-height: 300px;
+    }
+  }
+</style>

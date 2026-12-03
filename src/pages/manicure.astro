@@ -1,13 +1,9 @@
 ---
-/*
-  Página de manicure (ruta "/manicure").
-*/
 import Layout from "../layouts/Layout.astro";
 import Boton from "../components/ui/Boton.astro";
 import Contenedor from "../components/ui/Contenedor.astro";
 import Seccion from "../components/ui/Seccion.astro";
 
-// Importación de tus imágenes reales de manicure desde la carpeta pack/imagenes/
 import imgManicureClasica from "../../pack/imagenes/manicura 1.jpg";
 import imgEsmaltesTonos from "../../pack/imagenes/manicura 2.webp";
 import imgUnasDiseno from "../../pack/imagenes/manicura 3.webp";
@@ -19,7 +15,7 @@ const seccionesManicure = [
     descripcion:
       "Cuidado completo de uñas, limado, tratamiento de cutículas y acabado impecable con tu estilo preferido.",
     imagen: imgManicureClasica,
-    alt: "manicure-clasica.jpg",
+    alt: "Manicure clásica",
   },
   {
     id: "semipermanente",
@@ -27,7 +23,7 @@ const seccionesManicure = [
     descripcion:
       "Elige entre una amplia gama de tonos modernos y clásicos con larga duración y brillo intacto por semanas.",
     imagen: imgEsmaltesTonos,
-    alt: "esmaltes-tonos.jpg",
+    alt: "Esmaltado semipermanente",
   },
   {
     id: "diseno",
@@ -35,8 +31,17 @@ const seccionesManicure = [
     descripcion:
       "Nail art y detalles personalizados creados especialmente para expresar tu estilo único.",
     imagen: imgUnasDiseno,
-    alt: "uñas-diseño-personalizado.jpg",
+    alt: "Diseños personalizados de uñas",
   },
+];
+
+const colores = [
+  { nombre: "Nude", hex: "#C69A85" },
+  { nombre: "Rosa", hex: "#EBA4B9" },
+  { nombre: "Frambuesa", hex: "#A6375D" },
+  { nombre: "Vino", hex: "#682238" },
+  { nombre: "Lavanda", hex: "#B39BCF" },
+  { nombre: "Perla", hex: "#F3E6DD" },
 ];
 ---
 
@@ -44,25 +49,34 @@ const seccionesManicure = [
   title="Manicure y diseños de uñas | Bella Pausa"
   description="Descubre los servicios de manicure y diseños de uñas de Bella Pausa."
 >
-  <!-- Portada / Cabecera de Manicure -->
+  <!-- PORTADA -->
+
   <Seccion class="bg-pink-50/40 border-b border-gris-200">
     <Contenedor class="py-16 md:py-24 text-center max-w-3xl mx-auto">
       <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
         “Detalles que hacen la diferencia”
       </h1>
+
       <p class="text-lg text-gray-600 leading-relaxed mb-8">
-        “Elige entre tonos clásicos, acabados modernos y diseños personalizados para tus uñas”.
+        Elige entre tonos clásicos, acabados modernos y diseños personalizados para tus uñas.
       </p>
+
       <div class="flex flex-wrap justify-center gap-4">
         <Boton href="/contacto">Reservar manicure</Boton>
+
         <Boton href="#galeria" variante="secundario">
           Elegir diseño
+        </Boton>
+
+        <Boton href="#simulador-unas" variante="secundario">
+          Probar colores
         </Boton>
       </div>
     </Contenedor>
   </Seccion>
 
-  <!-- Secciones de Manicure -->
+  <!-- SERVICIOS DE MANICURE -->
+
   <Seccion class="border-b border-gris-200">
     <Contenedor class="py-16 md:py-20">
       <div class="space-y-20">
@@ -84,29 +98,36 @@ const seccionesManicure = [
 
             <div class={index % 2 === 1 ? "md:col-start-1" : ""}>
               <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{seccion.titulo}</h2>
+
               <p class="text-gray-600 text-lg leading-relaxed mb-6">{seccion.descripcion}</p>
+
               <Boton href="/contacto">Reservar manicure</Boton>
             </div>
           </div>
         ))}
 
-        <!-- Sección añadida: Cuidados posteriores -->
+        <!-- CUIDADOS POSTERIORES -->
+
         <div id="cuidados" class="bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100">
           <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Cuidados posteriores</h2>
+
           <p class="text-gray-600 text-lg leading-relaxed mb-6">
             Te damos las mejores recomendaciones para mantener tus manos cuidadas, hidratadas y tu
             esmaltado protegido por mucho más tiempo después de tu visita.
           </p>
+
           <Boton href="/contacto">Reservar manicure</Boton>
         </div>
       </div>
     </Contenedor>
   </Seccion>
 
-  <!-- Sección Galería / Elegir diseño -->
+  <!-- GALERÍA DE DISEÑOS -->
+
   <Seccion id="galeria" class="bg-gray-50/50">
     <Contenedor class="py-16 md:py-20 text-center">
       <h2 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">Galería de diseños</h2>
+
       <p class="text-gray-600 max-w-xl mx-auto mb-10">
         Guarda ideas de colores, acabados y estilos para tu próxima cita de manicure.
       </p>
@@ -124,9 +145,494 @@ const seccionesManicure = [
         ))}
       </div>
 
+      <!-- SIMULADOR INTERACTIVO -->
+
+      <section id="simulador-unas" class="bp-simulador">
+        <header class="bp-cabecera">
+          <span class="bp-etiqueta">BELLA PAUSA · NAIL STUDIO</span>
+
+          <h2>Encuentra tu tono ideal</h2>
+
+          <p>Descubre cómo lucirán tus uñas antes de reservar tu cita.</p>
+        </header>
+
+        <div class="bp-grid">
+          <!-- ILUSTRACIÓN DE LA MANO -->
+
+          <div class="bp-vista">
+            <svg
+              viewBox="0 0 300 330"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Vista previa virtual de manicure"
+            >
+              <defs>
+                <linearGradient id="bp-piel">
+                  <stop offset="0%" stop-color="#C78C70" />
+                  <stop offset="55%" stop-color="#EBC0A3" />
+                  <stop offset="100%" stop-color="#D6A080" />
+                </linearGradient>
+
+                <linearGradient id="bp-brillo">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                  <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <g transform="translate(45,20) rotate(-10,110,150)">
+                <path
+                  d="M85 290 L85 235 Q53 218 40 187
+                     L15 143 Q6 127 17 121
+                     Q29 114 40 130 L63 153
+                     L54 64 Q51 41 65 39
+                     Q80 37 82 56 L94 122
+                     L91 25 Q91 5 105 5
+                     Q119 5 120 25 L124 115
+                     L132 34 Q134 15 148 17
+                     Q163 18 160 36 L154 126
+                     L174 71 Q179 54 193 60
+                     Q205 65 199 84 L182 164
+                     Q181 207 152 235 L152 290 Z"
+                  fill="url(#bp-piel)"
+                  stroke="#C68B75"
+                />
+
+                {[
+                  [95, 9, 21, 34, 0],
+                  [137, 21, 19, 32, 5],
+                  [58, 43, 20, 31, -6],
+                  [176, 64, 19, 29, 18],
+                  [16, 123, 19, 29, -37],
+                ].map(([x, y, w, h, r]) => (
+                  <g transform={`rotate(${r},${x + w / 2},${y + h / 2})`}>
+                    <rect class="bp-una" x={x} y={y} width={w} height={h} rx="9" fill="#A6375D" />
+
+                    <rect x={x} y={y} width={w} height={h} rx="9" fill="url(#bp-brillo)" />
+                  </g>
+                ))}
+
+                <path
+                  d="M96 90 Q106 87 119 91
+                     M137 95 Q146 92 154 95
+                     M65 102 L83 103
+                     M88 174 Q110 156 139 165"
+                  fill="none"
+                  stroke="#A57561"
+                  stroke-width="1.5"
+                  opacity="0.35"
+                />
+              </g>
+            </svg>
+
+            <span class="bp-vista-texto">Vista previa virtual</span>
+          </div>
+
+          <!-- SELECTOR DE COLORES -->
+
+          <div class="bp-panel">
+            <h3>Elige tu esmalte</h3>
+
+            <p>Selecciona tu color favorito.</p>
+
+            <div class="bp-paleta">
+              {colores.map((color) => (
+                <button
+                  type="button"
+                  class:list={["bp-opcion", { "bp-activo": color.nombre === "Frambuesa" }]}
+                  data-color={color.hex}
+                  data-nombre={color.nombre}
+                  aria-label={`Probar color ${color.nombre}`}
+                  aria-pressed={color.nombre === "Frambuesa" ? "true" : "false"}
+                >
+                  <span class="bp-muestra" style={`background-color: ${color.hex};`}></span>
+
+                  <span>{color.nombre}</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="bp-resultado">
+              <p>Tono seleccionado</p>
+
+              <h3 id="bp-tono" aria-live="polite">
+                Frambuesa
+              </h3>
+            </div>
+
+            <a
+              id="bp-reservar"
+              class="bp-reserva"
+              href="https://wa.me/593978653774?text=Hola%2C%20Bella%20Pausa.%20Quisiera%20reservar%20una%20cita%20de%20manicure%20con%20el%20tono%20Frambuesa."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Reservar este tono
+            </a>
+
+            <small class="bp-nota">Los colores pueden variar ligeramente del esmalte real.</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIN DEL SIMULADOR -->
+
       <div class="mt-12 flex flex-wrap justify-center gap-4">
         <Boton href="/contacto">Reservar manicure</Boton>
       </div>
     </Contenedor>
   </Seccion>
 </Layout>
+
+<!-- JAVASCRIPT DEL SIMULADOR -->
+
+<script is:inline>
+  (() => {
+    function iniciarSimulador() {
+      const simulador = document.getElementById("simulador-unas");
+
+      if (!simulador) return;
+
+      if (simulador.dataset.iniciado === "true") return;
+
+      simulador.dataset.iniciado = "true";
+
+      const botones = simulador.querySelectorAll(".bp-opcion");
+      const unas = simulador.querySelectorAll(".bp-una");
+      const nombre = simulador.querySelector("#bp-tono");
+      const reserva = simulador.querySelector("#bp-reservar");
+
+      botones.forEach((boton) => {
+        boton.addEventListener("click", () => {
+          const color = boton.dataset.color;
+          const tono = boton.dataset.nombre;
+
+          if (!color || !tono) return;
+
+          // Cambiar el color de las uñas
+
+          unas.forEach((una) => {
+            una.setAttribute("fill", color);
+          });
+
+          // Actualizar selección
+
+          botones.forEach((b) => {
+            b.classList.remove("bp-activo");
+            b.setAttribute("aria-pressed", "false");
+          });
+
+          boton.classList.add("bp-activo");
+          boton.setAttribute("aria-pressed", "true");
+
+          // Mostrar nombre del color
+
+          if (nombre) {
+            nombre.textContent = tono;
+          }
+
+          // Actualizar enlace de WhatsApp
+
+          if (reserva) {
+            const mensaje =
+              "Hola, Bella Pausa. Quisiera reservar una cita de manicure con el tono " + tono + ".";
+
+            reserva.href = "https://wa.me/593978653774?text=" + encodeURIComponent(mensaje);
+          }
+        });
+      });
+    }
+
+    iniciarSimulador();
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", iniciarSimulador, { once: true });
+    }
+
+    if (!window.__bpSimuladorRegistrado) {
+      document.addEventListener("astro:page-load", iniciarSimulador);
+
+      window.__bpSimuladorRegistrado = true;
+    }
+  })();
+</script>
+
+<!-- ESTILOS RESPONSIVE -->
+
+<style>
+  .bp-simulador,
+  .bp-simulador * {
+    box-sizing: border-box;
+  }
+
+  .bp-simulador {
+    width: 100%;
+    max-width: 1000px;
+    min-width: 0;
+    margin: 60px auto 30px;
+    padding: clamp(16px, 4vw, 40px);
+    background: #f6e5e0;
+    border: 1px solid #e8cfca;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px #5127370d;
+    scroll-margin-top: 110px;
+    overflow-wrap: break-word;
+  }
+
+  .bp-cabecera {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .bp-etiqueta {
+    color: #a6375d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  .bp-cabecera h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(26px, 4vw, 40px);
+    line-height: 1.2;
+    color: #48232f;
+    margin: 14px 0;
+  }
+
+  .bp-cabecera p {
+    font-family: "Lato", Arial, sans-serif;
+    color: #725661;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .bp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .bp-vista {
+    width: 100%;
+    min-width: 0;
+    background: radial-gradient(ellipse at center, #f8ede5, #e4d0c5);
+    border-radius: 18px;
+    padding: 16px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .bp-vista svg {
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .bp-vista-texto {
+    display: block;
+    margin-top: 10px;
+    color: #725661;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .bp-una {
+    transition: fill 0.35s ease;
+  }
+
+  .bp-panel {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .bp-panel h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 3vw, 28px);
+    color: #48232f;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .bp-panel p {
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 15px;
+    color: #725661;
+    margin: 10px 0;
+  }
+
+  .bp-paleta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 4px;
+    margin: 28px 0;
+  }
+
+  .bp-opcion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    min-height: 70px;
+    padding: 5px 2px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 12px;
+    color: #48232f;
+    touch-action: manipulation;
+  }
+
+  .bp-muestra {
+    display: block;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 8px #00000015;
+    transition: transform 0.2s ease;
+  }
+
+  .bp-opcion.bp-activo .bp-muestra {
+    outline: 2px solid #a6375d;
+    outline-offset: 3px;
+  }
+
+  .bp-opcion:focus-visible {
+    outline: 2px solid #a6375d;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+
+  .bp-resultado {
+    padding: 18px 0;
+    border-top: 1px solid #dfc5c4;
+  }
+
+  .bp-resultado h3 {
+    color: #a6375d;
+    margin: 8px 0;
+  }
+
+  .bp-reserva {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    padding: 14px 18px;
+    background: #a6375d;
+    color: #ffffff;
+    border-radius: 12px;
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 5px 12px #a6375d25;
+    transition: background 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .bp-reserva:focus-visible {
+    outline: 3px solid #682238;
+    outline-offset: 3px;
+  }
+
+  .bp-nota {
+    display: block;
+    margin-top: 16px;
+    color: #725661;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* EFECTOS PARA COMPUTADORAS */
+
+  @media (hover: hover) {
+    .bp-opcion:hover .bp-muestra {
+      transform: scale(1.1);
+    }
+
+    .bp-reserva:hover {
+      background: #812746;
+    }
+  }
+
+  /* TABLETS Y CELULARES */
+
+  @media (max-width: 768px) {
+    .bp-simulador {
+      margin-top: 35px;
+      border-radius: 18px;
+    }
+
+    .bp-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .bp-cabecera {
+      margin-bottom: 24px;
+    }
+
+    .bp-vista svg {
+      max-height: 300px;
+    }
+
+    .bp-paleta {
+      max-width: 360px;
+      margin: 24px auto;
+    }
+  }
+
+  /* CELULARES PEQUEÑOS */
+
+  @media (max-width: 390px) {
+    .bp-simulador {
+      padding: 12px;
+    }
+
+    .bp-vista {
+      padding: 10px;
+    }
+
+    .bp-etiqueta {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .bp-muestra {
+      width: 38px;
+      height: 38px;
+    }
+
+    .bp-opcion {
+      font-size: 11px;
+    }
+
+    .bp-cabecera p {
+      font-size: 14px;
+    }
+  }
+
+  /* ACCESIBILIDAD */
+
+  @media (prefers-reduced-motion: reduce) {
+    .bp-una,
+    .bp-muestra,
+    .bp-reserva {
+      transition: none;
+    }
+  }
+</style>
