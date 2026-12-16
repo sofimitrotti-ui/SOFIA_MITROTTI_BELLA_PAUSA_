@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Boton from "../components/ui/Boton.astro";
+---
+
+<Layout
+  title="Página no encontrada | Bella Pausa"
+  description="La página que buscas no está disponible. Regresa al inicio de Bella Pausa y descubre nuestros servicios de maquillaje, manicure y cuidado personal."
+>
+  <section class="py-24 text-center md:py-32">
+    <Contenedor>
+      <p class="text-sm tracking-widest uppercase">Error 404</p>
+      <h1 class="mt-4 text-5xl md:text-7xl">Esta página no existe</h1>
+      <p class="mt-6 text-lg">
+        A veces necesitamos una pequeña pausa para encontrar el camino correcto.
+      </p>
+      <div class="mt-10">
+        <Boton href="/">Volver al inicio</Boton>
+      </div>
+      <p class="mt-8 italic">Tu estilo, tu momento.</p>
+    </Contenedor>
+  </section>
+</Layout>

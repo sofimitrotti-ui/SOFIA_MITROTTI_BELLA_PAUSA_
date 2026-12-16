@@ -28,18 +28,17 @@ const imagenOG = new URL("/portada-bella-pausa.jpg", Astro.site ?? Astro.url).hr
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content={sitio.nombre} />
-<link rel="manifest" href="/site.webmanifest" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={sitio.nombre} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:url" content={urlPagina} />
-<meta property="og:image" content={imagenOG} />
-<meta name="twitter:card" content="summary_large_image" />
-
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content={sitio.nombre} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:image" content={imagenOG} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link
       rel="preload"
@@ -49,7 +48,7 @@ const imagenOG = new URL("/portada-bella-pausa.jpg", Astro.site ?? Astro.url).hr
       crossorigin
     />
     <title>{title}</title>
-
+    <link rel="canonical" href={urlPagina} />
   </head>
 
   <body class="flex min-h-dvh flex-col">
