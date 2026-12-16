@@ -1,8 +1,7 @@
 ---
 /*
-  Layout base: todas las páginas lo usan.
-  Contiene el <head>, el encabezado, el pie de página y arranca las animaciones.
-  Cada página le pasa su título y descripción (importantes para Google).
+  Layout base de Bella Pausa.
+  Configuración SEO y Google Search Console.
 */
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
@@ -26,12 +25,14 @@ const imagenOG = new URL("/portada-bella-pausa.jpg", Astro.site ?? Astro.url).hr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content={sitio.nombre} />
     <link rel="manifest" href="/site.webmanifest" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={sitio.nombre} />
     <meta property="og:title" content={title} />
@@ -40,6 +41,8 @@ const imagenOG = new URL("/portada-bella-pausa.jpg", Astro.site ?? Astro.url).hr
     <meta property="og:image" content={imagenOG} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <meta name="google-site-verification" content="qPUF8BJp7DrCXW-H7XeofTrnLJmUaegpju6g0C-eR2E" />
+
     <link
       rel="preload"
       href="/fonts/SpaceGrotesk-Variable.woff2"
@@ -47,6 +50,7 @@ const imagenOG = new URL("/portada-bella-pausa.jpg", Astro.site ?? Astro.url).hr
       type="font/woff2"
       crossorigin
     />
+
     <title>{title}</title>
     <link rel="canonical" href={urlPagina} />
   </head>
